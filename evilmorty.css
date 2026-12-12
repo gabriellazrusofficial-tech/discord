@@ -1147,3 +1147,44 @@ a[href="/quest-home"],
 [class*="premiumPromo"] {
   display: none !important;
 }
+
+
+/* =====================================================================
+   WELCOME MESSAGE (shows when Discord launches or the theme loads)
+   Change the text on the next line to say whatever you want.
+   ===================================================================== */
+:root {
+  --em-welcome-text: "YO WSP JAMAL :D";
+}
+
+@keyframes em-welcome {
+  0%   { opacity: 0; letter-spacing: 28px; filter: blur(10px); visibility: visible; }
+  14%  { opacity: 1; letter-spacing: 8px;  filter: none; }
+  80%  { opacity: 1; letter-spacing: 6px;  filter: none; visibility: visible; }
+  100% { opacity: 0; letter-spacing: 2px;  filter: blur(8px); visibility: hidden; }
+}
+
+#app-mount::before {
+  content: var(--em-welcome-text);
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 24px;
+  z-index: 10000;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  font-family: "Orbitron", sans-serif;
+  font-weight: 700;
+  font-size: clamp(28px, 6vw, 64px);
+  letter-spacing: 8px;
+  color: #ffffff;
+  text-shadow: 0 0 12px rgba(255, 45, 61, 0.9), 0 0 32px rgba(255, 45, 61, 0.5);
+  background: radial-gradient(circle at center, rgba(26, 10, 12, 0.88), rgba(10, 4, 5, 0.97));
+  animation:
+    em-welcome 4s ease both,
+    em-glitch 0.35s steps(2) 3;
+  animation-delay: 0.6s, 1s;
+}
