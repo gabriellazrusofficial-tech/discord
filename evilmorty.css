@@ -1181,7 +1181,7 @@ html::before,
 html::after {
   content: "Welcome Jamal";
   position: fixed;
-  left: 20px;
+  right: 20px;
   bottom: 84px;
   z-index: 2147483647;
   pointer-events: none;
@@ -1196,10 +1196,10 @@ html::after {
 
   font-family: "Orbitron", "Rajdhani", sans-serif;
   font-weight: 500;
-  font-size: 13px;
+  font-size: 14px;
   letter-spacing: 4px;
   text-transform: uppercase;
-  color: #ffffff;
+  color: #dd2222;
 
   opacity: 0;
   animation:
