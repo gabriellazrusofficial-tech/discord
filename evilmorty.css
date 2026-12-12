@@ -1150,41 +1150,42 @@ a[href="/quest-home"],
 
 
 /* =====================================================================
-   WELCOME TOAST: slides in from the bottom-right corner, glitches,
-   then slides back out. Change the text on the "content:" line below.
+   WELCOME TEXT: slides in on the left, glitches, stays about 5 seconds,
+   then fades out. Change the words on the "content:" line below.
+   Move it with "left" and "bottom". Change the size with "font-size".
    ===================================================================== */
 
-@keyframes em-toast {
-  0%   { transform: translate(130%, 130%); opacity: 0; }
-  14%  { transform: translate(0, 0);       opacity: 1; }
-  84%  { transform: translate(0, 0);       opacity: 1; }
-  100% { transform: translate(130%, 130%); opacity: 0; }
+@keyframes em-welcome-text {
+  0%   { transform: translate(-80px, 60px); opacity: 0; }
+  12%  { transform: translate(0, 0);        opacity: 1; }
+  88%  { transform: translate(0, 0);        opacity: 1; }
+  100% { transform: translate(0, 0);        opacity: 0; }
 }
 
-@keyframes em-toast-glitch {
+@keyframes em-welcome-glitch {
   0%, 68%, 100% {
-    text-shadow: 0 0 10px rgba(255, 45, 61, 0.9);
-    clip-path: inset(-40px);
+    text-shadow: 0 0 8px rgba(255, 45, 61, 0.9);
+    clip-path: inset(-30px);
     filter: none;
   }
   72% {
-    text-shadow: 4px 0 #ff2d3d, -4px 0 #f2c94c;
+    text-shadow: 3px 0 #ff2d3d, -3px 0 #f2c94c;
     clip-path: inset(0 0 60% 0);
     filter: contrast(1.5);
   }
   80% {
-    text-shadow: -4px 1px #ff2d3d, 4px -1px #f2c94c;
+    text-shadow: -3px 1px #ff2d3d, 3px -1px #f2c94c;
     clip-path: inset(55% 0 0 0);
     filter: hue-rotate(-25deg);
   }
   88% {
-    text-shadow: 3px 0 #f2c94c, -3px 0 #ff2d3d;
+    text-shadow: 2px 0 #f2c94c, -2px 0 #ff2d3d;
     clip-path: inset(20% 0 30% 0);
     filter: contrast(1.3);
   }
   94% {
-    text-shadow: 0 0 10px rgba(255, 45, 61, 0.9);
-    clip-path: inset(-40px);
+    text-shadow: 0 0 8px rgba(255, 45, 61, 0.9);
+    clip-path: inset(-30px);
     filter: none;
   }
 }
@@ -1192,25 +1193,18 @@ a[href="/quest-home"],
 html::before {
   content: "Welcome Jamal";
   position: fixed;
-  right: 24px;
-  bottom: 24px;
+  left: 20px;
+  bottom: 84px;
   z-index: 2147483647;
   pointer-events: none;
-  padding: 16px 28px;
   font-family: "Orbitron", "Rajdhani", sans-serif;
   font-weight: 700;
-  font-size: 22px;
-  letter-spacing: 3px;
+  font-size: 14px;
+  letter-spacing: 2px;
   color: #ffffff;
-  background: linear-gradient(135deg, #2a0b0f, #0a0405);
-  border: 1px solid #ff2d3d;
-  border-left: 5px solid #f2c94c;
-  border-radius: 10px;
-  box-shadow: 0 0 26px rgba(255, 45, 61, 0.6), 0 8px 30px rgba(0, 0, 0, 0.6);
-  text-shadow: 0 0 10px rgba(255, 45, 61, 0.9);
+  text-shadow: 0 0 8px rgba(255, 45, 61, 0.9);
   opacity: 0;
-  transform: translate(130%, 130%);
   animation:
-    em-toast 5.5s cubic-bezier(0.22, 1, 0.36, 1) 1.2s 1 forwards,
-    em-toast-glitch 1.2s steps(1) 1.9s 3;
+    em-welcome-text 6.6s cubic-bezier(0.22, 1, 0.36, 1) 1.2s 1 forwards,
+    em-welcome-glitch 1.2s steps(1) 1.9s 3;
 }
